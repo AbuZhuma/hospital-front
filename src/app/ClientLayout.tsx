@@ -6,5 +6,6 @@ import { DefaultSeo } from 'next-seo';
 import defaultSEO from '../../next-seo.config';
 
 export default function ClientLayout({ children }: { children: ReactNode }) {
+  const test = '';
   return <Provider store={store}>{children}</Provider>;
 }
