@@ -6,6 +6,8 @@ import { DefaultSeo } from "next-seo";
 import defaultSEO from "../../next-seo.config";
 
 export default function AppProvider({ children }: { children: ReactNode }) {
+  console.log(defaultSEO);
+
   return (
     <Provider store={store}>
       <DefaultSeo {...defaultSEO} />
