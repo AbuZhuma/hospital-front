@@ -1,6 +1,6 @@
-import { createApi, BaseQueryFn } from '@reduxjs/toolkit/query/react';
-import axios, { AxiosError } from 'axios';
-import { AxiosBaseQueryArgs, AxiosBaseQueryError } from '../types/apiTypes';
+import { createApi, BaseQueryFn } from "@reduxjs/toolkit/query/react";
+import axios, { AxiosError } from "axios";
+import { AxiosBaseQueryArgs, AxiosBaseQueryError } from "../types/apiTypes";
 
 const axiosBaseQuery =
   ({ baseUrl }: { baseUrl?: string } = {}) =>
@@ -13,17 +13,17 @@ const axiosBaseQuery =
       return {
         error: {
           status: axiosError.response?.status,
-          data: axiosError.response?.data,
-        } as AxiosBaseQueryError,
+          data: axiosError.response?.data
+        } as AxiosBaseQueryError
       };
     }
   };
 
 export const api = createApi({
-  baseQuery: axiosBaseQuery({ baseUrl: 'https://api.example.com' }) as BaseQueryFn<
+  baseQuery: axiosBaseQuery({ baseUrl: "https://api.example.com" }) as BaseQueryFn<
     AxiosBaseQueryArgs,
     unknown,
     AxiosBaseQueryError
   >,
-  endpoints: () => ({}),
+  endpoints: () => ({})
 });

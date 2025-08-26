@@ -1,11 +1,11 @@
-import '@/shared/styles/main.scss';
-import ClientLayout from './ClientLayout';
+import "@/shared/styles/main.scss";
+import AppProvider from "./AppProvider";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <ClientLayout>{children}</ClientLayout>
+        <AppProvider>{children}</AppProvider>
       </body>
     </html>
   );
