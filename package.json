@@ -8,8 +8,7 @@
     "start": "next start",
     "prepare": "husky install",
     "release": "standard-version",
-    "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
-    "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
+    "lint": "eslint",
     "test": "jest"
   },
   "dependencies": {
@@ -55,7 +54,7 @@
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx}": [
-      "eslint --fix --cache",
+      "eslint --fix",
       "prettier --write"
     ]
   }
