@@ -1,0 +1,42 @@
+.trends {
+      padding-top: 50px;
+      padding-bottom: 50px;
+}
+
+.inner {
+      display: flex;
+      flex-direction: column;
+      gap: 35px;
+      align-items: center;
+}
+
+.head {
+      width: 90%;
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+
+      ._title {
+            font-weight: 500;
+            font-size: 32px;
+            line-height: 100%;
+
+            @include mobile {
+                  font-size: 20px;
+            }
+      }
+
+      @include mobile {
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+      }
+}
+
+.trend_list {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+}

@@ -1,0 +1,35 @@
+.cont {
+      width: 600px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      .inner {
+            width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+      }
+}
+
+.inputs {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 30px;
+      .one{
+            display: flex;
+            gap: 25px;
+      }
+}
+
+
+.title {
+      font-weight: 400;
+      font-size: 32px;
+      line-height: 100%;
+      text-align: center;
+      color: var(--black-font-color);
+      margin-bottom: 31px;
+}

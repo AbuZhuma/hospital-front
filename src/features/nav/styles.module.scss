@@ -1,0 +1,20 @@
+.container {
+  .selector {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+
+    color: var(--black-font-color);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-decoration: none;
+    user-select: none;
+
+    img {
+      transition: transform 0.3s ease;
+    }
+  }
+}

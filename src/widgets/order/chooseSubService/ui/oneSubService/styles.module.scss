@@ -1,0 +1,44 @@
+.one {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 0 15px;
+
+  ._block {
+    padding: 10px 20px;
+    background: white;
+    border-radius: 10px;
+    flex: 1;
+    min-width: 150px;
+    box-sizing: border-box;
+  }
+
+  .controller {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+}
+
+.title {
+  flex: 2; 
+  min-width: 200px;
+}
+
+.time,
+.price {
+  flex: 1;
+  min-width: 100px;
+}
+
+.checkout {
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 60px; 
+}

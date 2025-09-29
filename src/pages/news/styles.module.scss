@@ -1,0 +1,10 @@
+.news{
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      @include mobile{
+            justify-content: center;
+            gap: 20px;
+      }
+}

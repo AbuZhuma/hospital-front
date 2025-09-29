@@ -1,0 +1,64 @@
+.container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+}
+.top{
+      width: 100%;
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      padding: 30px 0px;
+}
+
+.bottom {
+      margin-top: 20px;
+      width: 100%;
+}
+
+.title {
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 100%;
+      margin-bottom: 30px;
+}
+
+.head {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+
+      .add {
+            font-weight: 400;
+            font-size: 18px;
+            text-decoration: underline;
+            cursor: pointer;
+      }
+
+      .gray {
+            font-weight: 400;
+            font-size: 18px;
+            line-height: 100%;
+            text-align: right;
+            color: rgba(113, 114, 116, 1);
+      }
+}
+.serviceList{
+      display: flex;
+      flex-direction: column;
+      align-items: end;
+}
+.totalPrice {
+      margin-top: 10px;
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 100%;
+      margin-top: 22px;
+      color: var(--black-font-color);
+      span{
+            color: var(--hard-blue);
+      }
+}

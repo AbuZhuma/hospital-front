@@ -1,0 +1,33 @@
+.one_type {
+      width: 408px;
+      height: 180px;
+      border-radius: 15px;
+      border: 1px solid rgba(113, 165, 211, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 64px;
+      padding-left: 20px;
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 110%;
+
+      @include mobile {
+            font-size: 18px;
+      }
+}
+
+.blue {
+      background: linear-gradient(90deg, #1A5196 0%, #4078BE 52%, #71A5D3 98.22%);
+      color: white;
+}
+
+.white {
+      background: white;
+      color: var(--black-font-color)
+}
+
+.icon {
+      width: 42px;
+      height: 42px;
+}

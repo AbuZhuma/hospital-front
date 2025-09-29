@@ -1,0 +1,56 @@
+.stat {
+      width: 280px;
+      height: 111px;
+      border-radius: 15px;
+
+      @include mobile {
+            width: 100%;
+            height: 92px;
+      }
+}
+
+.white {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(57, 181, 74, 1);
+
+      .text {
+            font-weight: 600;
+            font-size: 42px;
+            line-height: 100%;
+            color: rgba(57, 181, 74, 1);
+
+            @include mobile {
+                  font-size: 30px;
+            }
+      }
+
+      .subtext {
+            font-weight: 400;
+            font-size: 22px;
+            line-height: 100%;
+            color: rgba(82, 82, 82, 1);
+
+            @include mobile {
+                  font-size: 18px;
+            }
+      }
+}
+
+.green {
+      background: rgba(57, 181, 74, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      color: white;
+      font-weight: 400;
+      font-size: 28px;
+      line-height: 100%;
+
+      @include mobile {
+            font-size: 22px;
+      }
+}

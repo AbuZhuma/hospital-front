@@ -1,0 +1,48 @@
+.notfound {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 0px;
+
+      .head {
+            font-weight: 300;
+            font-style: Light;
+            font-size: 200px;
+            line-height: 100%;
+            color: rgba(25, 60, 104, 0.1);
+            margin-bottom: 50px;
+      }
+
+      .title {
+            font-weight: 600;
+            font-size: 22px;
+            line-height: 100%;
+            letter-spacing: 0px;
+            color: var(--black-font-color);
+            margin-bottom: 15px;
+      }
+
+      .subText {
+            font-weight: 400;
+            font-size: 18px;
+            line-height: 100%;
+            letter-spacing: 0px;
+            text-align: center;
+            color: rgba(113, 114, 116, 1);
+            margin-bottom: 50px;
+      }
+
+      .btn {
+            width: 266px;
+            height: 53px;
+            border-radius: 20px;
+            background: linear-gradient(90.61deg, #51D363 0.4%, #6CE87D 43.4%, #7CEB8B 101.24%);
+            color: rgba(253, 255, 252, 1);
+            font-weight: 600;
+            font-size: 18px;
+            line-height: 100%;
+            outline: none;
+            border: none;
+      }
+}

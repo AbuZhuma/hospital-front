@@ -1,0 +1,33 @@
+.selectorContainer{
+      position: relative;
+      display: flex;
+      flex-direction: column;
+}
+.selectorHeader{
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      .icon_rotate{
+            transform: rotate(180deg);
+      }
+}
+.optionsList{
+      width: 100%;
+      position: absolute;
+      display: flex;
+      top: 35px;
+      flex-direction: column;
+      background: rgb(255, 255, 255);
+      border-radius: 10px;
+      .option{
+            padding: 5px 0px;
+            cursor: pointer;
+            text-align: center;
+            width: 100%;
+            border-radius: 5px;
+      }
+      .option:hover{
+            background: #00000017;
+      }
+}

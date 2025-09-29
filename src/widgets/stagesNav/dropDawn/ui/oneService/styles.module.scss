@@ -1,0 +1,30 @@
+.one {
+      cursor: pointer;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+
+      img {
+            width: 28px;
+            height: 28px;
+      }
+
+      p {
+            font-weight: 400;
+            font-size: 18px;
+            line-height: 100%;
+      }
+
+      p:hover {
+            color: rgba(25, 60, 104, 1);
+      }
+}
+
+
+.active {
+      color: rgba(25, 60, 104, 1);
+}
+
+.inActove {
+      color: var(--black-font-color);
+}

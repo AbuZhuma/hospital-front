@@ -1,0 +1,36 @@
+.container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-width: 150px;
+}
+
+.active {
+      width: 65px;
+      height: 65px;
+      border-radius: 40px;
+      border: 1px solid var(--hard-blue);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--hard-blue);
+      font-size: 28px;
+}
+
+.anActive {
+      width: 50px;
+      height: 50px;
+      background: var(--hard-blue);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 22px;
+      border-radius: 40px;
+}
+
+.line {
+      width: 30px;
+      height: 1px;
+      background: var(--hard-blue);
+}

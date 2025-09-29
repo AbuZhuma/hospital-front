@@ -1,0 +1,106 @@
+.footer {
+      display: flex;
+      justify-content: space-between;
+      padding: var(--main-paddings);
+      padding-top: 50px;
+      padding-bottom: 50px;
+      background: var(--hard-blue);
+      border-top-left-radius: 35px;
+      border-top-right-radius: 35px;
+      color: rgba(236, 236, 236, 1);
+
+      @include mobile {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+      }
+}
+
+.collumn1 {
+      display: flex;
+      flex-direction: column;
+
+      .caring {
+            font-weight: 400;
+            font-style: Italic;
+            font-size: 20px;
+            line-height: 100%;
+            margin: 30px 0px 54px 0px;
+      }
+}
+.link {
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 100%;
+            color: rgba(236, 236, 236, 1);
+            text-decoration: none;
+            @include mobile{
+                  margin-top: 20px;
+                  text-align: center;
+            }
+      }
+
+.collumn2 {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+
+      .info {
+            display: flex;
+            align-items: start;
+            gap: 10px;
+
+            img {
+                  width: 28px;
+                  height: 28px;
+            }
+
+            ._texts {
+                  display: flex;
+                  flex-direction: column;
+                  align-items: start;
+                  gap: 7px;
+            }
+
+            ._text {
+                  text-align: center;
+                  font-weight: 600;
+                  font-size: 18px;
+                  line-height: 100%;
+                  letter-spacing: 0%;
+
+                  span {
+                        font-weight: 400;
+                        font-size: 18px;
+                        line-height: 100%;
+                        letter-spacing: 0%;
+                        text-transform: lowercase;
+                  }
+            }
+      }
+}
+
+.collumn3 {
+      max-width: 292px;
+      display: flex;
+      flex-direction: column;
+
+      .mid {
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            margin-top: 20px;
+            margin-bottom: 67px;
+            color: rgba(236, 236, 236, 1);
+            @include mobile{
+                  text-align: center;
+            }
+      }
+
+      .social {
+            display: flex;
+            gap: 15px;
+      }
+}
