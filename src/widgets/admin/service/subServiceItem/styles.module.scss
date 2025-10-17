@@ -1,0 +1,26 @@
+.subWrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border: 1px dashed #ccc;
+  padding: 10px;
+  .info{
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      ._one{
+            span{
+                  color: rgb(68, 68, 68);
+                  font-size: 17px;
+            }
+            font-size: 20px;
+            display: flex;
+            flex-direction: column;
+      }
+  }
+  .actions{
+      display: flex;
+      gap: 10px;
+  }
+}

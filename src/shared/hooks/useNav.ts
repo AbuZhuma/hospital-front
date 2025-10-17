@@ -1,4 +1,4 @@
-import { setActive, setOpen } from "../store/navigationSlice";
+import { setActive, setOpen } from "../../services/store/navigationSlice";
 import { useAppDispatch, useAppSelector } from "./useRedux";
 
 export const useNav = () => {

@@ -1,0 +1,13 @@
+.profile{
+      width: 100%;
+}
+
+.appointments{
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      .title{
+            font-size: 30px;
+      }
+}

@@ -14,7 +14,11 @@
     user-select: none;
 
     img {
-      transition: transform 0.3s ease;
+      transition: transform 0.1s ease;
     }
   }
+}
+
+.icon_rotate{
+  transform: rotate(180deg);
 }

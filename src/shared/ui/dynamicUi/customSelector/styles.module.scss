@@ -1,33 +1,92 @@
-.selectorContainer{
-      position: relative;
-      display: flex;
-      flex-direction: column;
+.selectorWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
 }
-.selectorHeader{
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      .icon_rotate{
-            transform: rotate(180deg);
-      }
+
+.label {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 100%;
+  color: var(--black-font-color);
 }
-.optionsList{
-      width: 100%;
-      position: absolute;
-      display: flex;
-      top: 35px;
-      flex-direction: column;
-      background: rgb(255, 255, 255);
-      border-radius: 10px;
-      .option{
-            padding: 5px 0px;
-            cursor: pointer;
-            text-align: center;
-            width: 100%;
-            border-radius: 5px;
-      }
-      .option:hover{
-            background: #00000017;
-      }
+.searchInput{
+  width: 80%;
+  border: none;
+  background: none;
+  outline: none;
+  font-size: 1rem;
+}
+
+.selectorHeader {
+  border-radius: 10px;
+  border: 1px solid rgba(113, 165, 211, 1);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 100%;
+  color: var(--black-font-color);
+  outline: none;
+  transition: border-color 0.2s;
+  background: white;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 13px 15px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: rgba(80, 130, 200, 1);
+  }
+
+  &.active {
+    border-color: rgba(80, 130, 200, 1);
+  }
+}
+
+.selectedValue {
+  color: var(--black-font-color);
+}
+
+.icon {
+  transition: transform 0.2s ease;
+}
+
+.icon_rotate {
+  transform: rotate(180deg);
+}
+
+.optionsList {
+  min-width: 100%;
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid rgba(113, 165, 211, 1);
+  z-index: 100;
+  overflow: hidden;
+
+  .option {
+    padding: 13px 15px;
+    cursor: pointer;
+    font-size: 16px;
+    text-align: left;
+    transition: background 0.2s;
+
+    &:hover {
+      background: #00000017;
+    }
+  }
+
+  .selected {
+    background: #00000017;
+  }
+  .noResults{
+    margin: 10px;
+  }
 }

@@ -9,22 +9,23 @@ const CustomPage: FC<ICustomPage> = ({
   title = "",
   backTitle = "На главную",
   onBack,
-  link = "/"
+  link = "/",
+  noLink = false
 }) => {
   return (
     <div className={styles.dropup}>
       <div className={styles.header}>
-        {onBack ? (
+        {onBack && !noLink ? (
           <div className={styles.backLink} onClick={onBack}>
             <img src="/icons/arrow_left.svg" />
             <p>{backTitle}</p>
           </div>
-        ) : (
+        ) : !noLink ? (
           <Link className={styles.backLink} href={link}>
             <img src="/icons/arrow_left.svg" />
             <p>{backTitle}</p>
           </Link>
-        )}
+        ) : null}
         <p className={styles.title}>{title}</p>
       </div>
       <div className={styles.content}>{children}</div>

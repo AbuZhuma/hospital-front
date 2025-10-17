@@ -18,7 +18,7 @@ const CustomModalWindow = () => {
     setTimeout(() => {
       setClosing(false);
       close();
-    }, 200); // совпадает с длительностью анимации
+    }, 200);
   };
 
   return (

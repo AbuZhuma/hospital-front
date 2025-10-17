@@ -1,0 +1,36 @@
+.staff {
+  padding: 10px 15px;
+  border-radius: 10px;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.delete {
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: 1fr 1fr; 
+  gap: 10px 20px;
+  width: 100%;
+  
+  ._in {
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 120%;
+    display: flex;
+    align-items: center;
+
+    span {
+      font-size: 16px;
+      color: rgb(88, 88, 88);
+      min-width: 60px; 
+    }
+  }
+}

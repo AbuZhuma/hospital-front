@@ -6,4 +6,5 @@ export interface ICustomPage {
   backTitle?: string;
   onBack?: () => void;
   link?: string;
+  noLink?: boolean;
 }

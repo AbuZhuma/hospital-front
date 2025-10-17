@@ -1,0 +1,22 @@
+.header{
+  display: flex;
+  gap: 20px;
+}
+.servicesList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+.addButton {
+  background-color: #0070f3;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.error {
+  color: red;
+  margin-top: 10px;
+}

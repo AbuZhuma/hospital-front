@@ -1,0 +1,54 @@
+.orderView {
+      position: relative;
+      padding: 10px 15px;
+      border-radius: 10px;
+      background: white;
+}
+
+.extraFlag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  background: red;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  border-top-left-radius: 8px; 
+  z-index: 10;
+}
+
+.services {
+      width: 500px;
+}
+
+.full {
+      width: 300px;
+}
+
+.bottom_controller {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .sets {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            .set {
+                  color: rgba(113, 114, 116, 1);
+                  font-size: 16px;
+
+                  .span {
+                        color: black;
+                        font-size: 18px;
+                  }
+            }
+      }
+
+      .btns {
+            display: flex;
+            gap: 20px;
+      }
+}

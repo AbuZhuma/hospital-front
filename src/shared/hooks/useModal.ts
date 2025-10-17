@@ -1,6 +1,7 @@
 "use client";
 import { useAppDispatch, useAppSelector } from "@/shared/hooks/useRedux";
-import { openModal, closeModal } from "@/shared/store/modalSlice";
+import { openModal, closeModal } from "@/services/store/modalSlice";
+import { ModalPropsMap } from "@/services/types/modal";
 
 export const useModal = () => {
   const dispatch = useAppDispatch();
@@ -10,7 +11,8 @@ export const useModal = () => {
     isOpen,
     type,
     props,
-    open: (type: string, props?: Record<string, object>) => dispatch(openModal({ type, props })),
+    open: <K extends keyof ModalPropsMap>(type: K, props?: ModalPropsMap[K]) =>
+      dispatch(openModal({ type, props })),
     close: () => dispatch(closeModal())
   };
 };

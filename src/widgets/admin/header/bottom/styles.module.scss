@@ -1,0 +1,20 @@
+.bottom {
+      height: 65px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--main-paddings);
+
+      .login {
+            width: 104px;
+            height: 39px;
+            border-radius: 15px;
+            border: 1px solid rgba(57, 181, 74, 1);
+            background: none;
+            font-weight: 400;
+            font-size: 18px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            text-align: center;
+      }
+}

@@ -1,13 +1,20 @@
-import Contraindication from "@/widgets/modal/contraindication/Contraindication";
-import Login from "@/widgets/modal/login/Login";
-import Register from "@/widgets/modal/register/Register";
-import RestoreOrder from "@/widgets/modal/restoreOrder/RestoreOrder";
-import SearchOrder from "@/widgets/modal/search/SearchOrder";
+import Contraindication from "@/widgets/client/modal/contraindication/Contraindication";
+import Register from "@/widgets/client/modal/register/Register";
+import RestoreOrder from "@/widgets/client/modal/restoreOrder/RestoreOrder";
+import Login from "@/widgets/client/modal/login/Login";
+import RescheduleAppointment from "@/widgets/admin/modal/rescheduleAppointment/RescheduleAppointment";
+import CreateStuff from "@/widgets/admin/modal/createStaff/CreateStuff";
+import EditPatient from "@/widgets/admin/modal/editPatient/EditPatient";
+import { ModalPropsMap } from "@/services/types/modal";
 
-export const componentsMap: Record<string, React.ComponentType> = {
+export const componentsMap: {
+  [K in keyof ModalPropsMap]: React.ComponentType<ModalPropsMap[K]>;
+} = {
   contraindication: Contraindication,
   register: Register,
   retstoreOrder: RestoreOrder,
   login: Login,
-  orderSearch: SearchOrder
+  rescheduleAppointment: RescheduleAppointment,
+  createStaff: CreateStuff,
+  editPatient: EditPatient
 };

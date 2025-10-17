@@ -1,7 +1,11 @@
 export interface ICustomInput {
-  placeHolder: string;
+  placeHolder?: string;
   value: string;
   setValue: (val: string) => void;
-  label: string;
-  type: "date" | "text" | "password" | "email";
+  label?: string;
+  type?: string;
+  paddings?: string;
+  width?: string;
+  height?: string;
+  textarea?: boolean;
 }

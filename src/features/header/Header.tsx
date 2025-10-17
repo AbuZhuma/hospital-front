@@ -1,15 +1,20 @@
 "use client";
 import styles from "./styles.module.scss";
-import HeaderTop from "../../widgets/header/top/HeaderTop";
-import HeaderBottom from "../../widgets/header/bottom/HeaderBottom";
+import ClientHeaderTop from "../../widgets/client/header/top/ClientHeaderTop";
+import ClientHeaderBottom from "../../widgets/client/header/bottom/ClientHeaderBottom";
 import { useMedia } from "@/shared/hooks/useMedia";
+import { useIsAdminRoute } from "@/shared/hooks/useIsAdminRoute";
+import AdminHeaderBottom from "@/widgets/admin/header/bottom/AdminHeaderBottom";
+import AdminHeaderTop from "@/widgets/admin/header/top/AdminHeaderTop";
 
 const Header = () => {
   const { type } = useMedia();
+  const isAdminRoute = useIsAdminRoute();
   return (
     <header className={styles.header}>
-      <HeaderTop />
-      {type === "desktop" ? <HeaderBottom /> : null}
+      {isAdminRoute ? <AdminHeaderTop /> : <ClientHeaderTop />}
+      {type === "desktop" && !isAdminRoute ? <ClientHeaderBottom /> : null}
+      {isAdminRoute ? <AdminHeaderBottom /> : null}
     </header>
   );
 };

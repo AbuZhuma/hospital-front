@@ -12,7 +12,7 @@ const Footer = () => {
   const { type } = useMedia();
 
   return (
-    <div className={styles.footer}>
+    <div className={styles.footer} id="footer">
       <div className={styles.collumn1}>
         <MainLogo variant="white" />
         <p className={styles.caring}>Мы заботимся о вашем здоровье</p>

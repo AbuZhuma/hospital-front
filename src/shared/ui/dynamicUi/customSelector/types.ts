@@ -3,4 +3,8 @@ export interface ICustomSelector {
   options: string[];
   onSelect?: (selectedOption: string) => void;
   statics?: boolean;
+  paddings?: string;
+  width?: string;
+  search?: boolean;
+  icon?: boolean;
 }
