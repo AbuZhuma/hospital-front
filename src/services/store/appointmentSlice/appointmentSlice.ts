@@ -9,6 +9,7 @@ import {
   getAppointmentsByService,
   getAvailability,
   rescheduleAppointment,
+  searchAllAppointments,
   searchAppointments
 } from "./utils";
 import { SubService } from "@/services/types/services";
@@ -153,6 +154,18 @@ const appointmentSlice = createSlice({
         state.searchResult = action.payload;
       })
       .addCase(searchAppointments.rejected, (state, action) => {
+        state.loading = false;
+        state.error = (action.payload as string) || "Ошибка при поиске";
+      })
+      .addCase(searchAllAppointments.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(searchAllAppointments.fulfilled, (state, action: PayloadAction<Appointment[]>) => {
+        state.loading = false;
+        state.searchResult = action.payload;
+      })
+      .addCase(searchAllAppointments.rejected, (state, action) => {
         state.loading = false;
         state.error = (action.payload as string) || "Ошибка при поиске";
       });

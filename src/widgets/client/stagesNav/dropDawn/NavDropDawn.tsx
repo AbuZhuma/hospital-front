@@ -2,8 +2,10 @@
 import { useNav } from "@/shared/hooks/useNav";
 import styles from "./styles.module.scss";
 import OneService from "./ui/oneService/OneService";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import OneSubService from "./ui/oneSubService/OneSubService";
+import { useAppSelector } from "@/shared/hooks/useRedux";
+import { SubDepartment } from "@/services/types/departments";
 
 type SubService = { title: string };
 
@@ -75,25 +77,28 @@ const subServiceTemplate: Record<number, SubService[]> = {
 
 const NavDropDawn = () => {
   const { isOpen, active, setActive } = useNav();
-
+  const {departments} = useAppSelector((state) => state.department)
+  const [subDepartments, setSubDepartments] = useState<SubDepartment[] | null>(null)
   return (
     <div className={`${styles.dropDawn} ${!isOpen ? styles.open : styles.close}`}>
       <div className={styles.serviceList}>
-        {servicesTemplate.map((el, i) => (
+        {departments?.map((el, i) => (
           <OneService
             id={el.id}
             active={active}
             title={el.title}
             key={i}
-            onClick={() => setActive(el.id)}
-            icon={el.icon}
+            onClick={() => {
+              setActive(el.id)
+              el.subDepartments && setSubDepartments(el.subDepartments)
+            }}
           />
         ))}
       </div>
       {active ? (
         <div className={styles.subServicesList}>
-          {subServiceTemplate[active].map((el, i) => (
-            <OneSubService title={el.title} key={i} />
+          {subDepartments?.map((el, i) => (
+            <OneSubService subDepartment={el} key={i} />
           ))}
         </div>
       ) : null}

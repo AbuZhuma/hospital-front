@@ -5,6 +5,8 @@ import StaffView from "../staffView/StaffView";
 
 const StaffList = () => {
   const { staff } = useAppSelector((state) => state.staff);
+  console.log(staff);
+  
   return (
     <ListWrapper>
       {staff?.map((el, i) => (

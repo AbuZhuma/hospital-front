@@ -22,7 +22,10 @@ export const StaffApi = {
 
   getAll: () => axiosInstance.get<Staff[]>("/staff"),
   getOne: (staffId: number) => axiosInstance.get<Staff>(`/staff/${staffId}`),
-  create: (data: CreateStaffDto) => axiosInstance.post<Staff>("/staff", data),
+  create: (data: FormData) =>
+    axiosInstance.post<Staff>("/staff", data, {
+      headers: { "Content-Type": "multipart/form-data" },
+    }),
   update: (staffId: number, data: UpdateStaffDto) =>
     axiosInstance.patch<Staff>(`/staff/${staffId}`, data),
   delete: (staffId: number) => axiosInstance.delete<Staff>(`/staff/${staffId}`)

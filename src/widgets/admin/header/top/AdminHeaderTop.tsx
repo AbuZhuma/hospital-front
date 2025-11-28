@@ -9,7 +9,7 @@ const AdminHeaderTop = () => {
   return (
     <div className={styles.top}>
       <MainLogo />
-      <CustomButton icon onClick={() => router.push("/admin/order")} text="Создать запись" />
+      <CustomButton icon onClick={() => router.push("/admin/order/create")} text="Создать запись" />
     </div>
   );
 };

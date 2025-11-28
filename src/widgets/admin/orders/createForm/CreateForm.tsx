@@ -11,26 +11,27 @@ import CustomButton from "@/shared/ui/dynamicUi/customButton/CustomButton";
 import { bookAppointment } from "@/services/store/appointmentSlice/utils";
 import { getDateFrom, getSubIds } from "@/shared/helpers/utils";
 import { useRouter } from "next/navigation";
+import { useModal } from "@/shared/hooks/useModal";
 
 const CreateForm = () => {
   const [date, setDate] = useState<ChosenDateState>({ date: null, time: "" });
   const [isExtra, setIsExtra] = useState(false);
   const [patientId, setPatiendId] = useState<number>(0);
-  const { user } = useAppSelector((state) => state.user);
   const { services } = useAppSelector((state) => state.service);
   const { service_id, sub_services, choosed_sub_services } = useAppSelector(
     (state) => state.appointments
   );
   const { patients } = useAppSelector((state) => state.patients);
   const dispatch = useAppDispatch();
+  const {open} = useModal()
   const router = useRouter()
 
   const { mapa, arr } = useMemo(() => {
     const mapa = new Map();
     const arr = [];
     for (let i = 0; i < patients.length; i++) {
-      arr.push(patients[i].full_name);
-      mapa.set(patients[i].full_name, patients[i].patient_id);
+      arr.push(patients[i].phone);
+      mapa.set(patients[i].phone, patients[i].patient_id);
     }
     return { mapa, arr };
   }, [patients]);
@@ -51,11 +52,11 @@ const CreateForm = () => {
     }
   };
   const onExtra = (v: string) => {
-    setIsExtra(v === "да");
+    setIsExtra(v === "Экстренная запись");
   };
 
   const onSelectPatient = (name: string) => {
-    setPatiendId(mapa.get(name));
+    setPatiendId(+mapa.get(name));
   };
 
   const onCreate = () => {
@@ -69,7 +70,7 @@ const CreateForm = () => {
     };
 
     dispatch(bookAppointment(formData));
-    router.push('/admin/order/'+service_id)
+    router.push('/admin/order/')
   };
 
   return (
@@ -82,7 +83,7 @@ const CreateForm = () => {
             options={serviceTitles}
             onSelect={onSeletService}
           />
-          <CustomSelector title="Екстренная запись" options={["да", "нет"]} onSelect={onExtra} />
+          <CustomSelector title="Обычная запись" options={["Обычная запись", "Экстренная запись"]} onSelect={onExtra} />
           <CustomSelector
             width="250px"
             search
@@ -90,6 +91,7 @@ const CreateForm = () => {
             options={arr}
             onSelect={onSelectPatient}
           />
+          <CustomButton text="Создать пациента" onClick={() => open("register")}/>
         </div>
       </div>
       {service_id && patientId ? (

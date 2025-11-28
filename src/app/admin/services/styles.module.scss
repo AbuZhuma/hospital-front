@@ -20,3 +20,50 @@
   color: red;
   margin-top: 10px;
 }
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.addButton {
+  align-self: flex-start;
+  background: var(--blue);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.scrollButtons {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto; 
+  padding-bottom: 6px;
+  scroll-behavior: smooth;
+
+  & > * {
+    flex-shrink: 0;
+  }
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+  }
+}
+
+.servicesList {
+  margin-top: 20px;
+}

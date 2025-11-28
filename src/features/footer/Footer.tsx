@@ -7,9 +7,11 @@ import FooterOneInfo from "./ui/oneInfo/FooterOneInfo";
 import CustomButton from "@/shared/ui/dynamicUi/customButton/CustomButton";
 import FooterButton from "./ui/button/FooterButton";
 import { useMedia } from "@/shared/hooks/useMedia";
+import { useRouter } from "next/navigation";
 
 const Footer = () => {
   const { type } = useMedia();
+  const router = useRouter()
 
   return (
     <div className={styles.footer} id="footer">
@@ -33,11 +35,11 @@ const Footer = () => {
             ["0312 621 014", "Приемная"]
           ]}
         />
-        <FooterOneInfo icon="/icons/icon_message.svg" inner={[["66 10 08"]]} />
+        <FooterOneInfo icon="/icons/icon_message.svg" inner={[["66 10 08 факс номер"]]} />
       </div>
 
       <div className={styles.collumn3}>
-        <CustomButton icon variant="white" text="Записаться на услугу" />
+        <CustomButton paddings="15px 5px" onClick={() => router.push("/order")} icon variant="white" text="Записаться на услугу" />
         <p className={styles.mid}>Записывайтесь на наши услуги онлайн — быстро и удобно</p>
         <div className={styles.social}>
           <FooterButton color="rgba(57, 181, 74, 1)" text="WhatsApp" icon="/icons/ws.svg" />

@@ -1,3 +1,5 @@
+import { SubDepartment } from "@/services/types/departments";
+
 export interface IOneSubService {
-  title: string;
+  subDepartment: SubDepartment;
 }

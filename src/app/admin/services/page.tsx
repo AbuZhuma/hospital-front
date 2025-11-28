@@ -1,6 +1,6 @@
 "use client";
-import { useState } from "react";
-import { useAppDispatch, useAppSelector } from "@/shared/hooks/useRedux";
+import { useEffect, useState } from "react";
+import { useAppSelector } from "@/shared/hooks/useRedux";
 import CustomPage from "@/features/customPage/CustomPage";
 import styles from "./styles.module.scss";
 import ServiceForm from "@/widgets/admin/service/serviceForm/ServiceForm";
@@ -8,25 +8,51 @@ import ServiceItem from "@/widgets/admin/service/serviceItem/ServiceItem";
 import CustomButton from "@/shared/ui/dynamicUi/customButton/CustomButton";
 
 const ServicesPage = () => {
-  const dispatch = useAppDispatch();
   const { services, loading, error } = useAppSelector((state) => state.service);
   const [showForm, setShowForm] = useState(false);
   const [active, setActive] = useState(0);
 
+  useEffect(() => {
+    if (services?.length) {
+      setActive(services[0].service_id);
+    }
+  }, [services]);
+
+  // 🔥 автоскролл к активной кнопке
+  useEffect(() => {
+    const activeBtn = document.querySelector(`[data-id="${active}"]`);
+    activeBtn?.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+  }, [active]);
+
   return (
     <CustomPage noLink title="Настройка услуг">
       <div className={styles.header}>
-        <button className={styles.addButton} onClick={() => setShowForm(true)}>
-          Добавить услугу
-        </button>
-        {services?.map((el, i) => (
+
+        <div className={styles.scrollButtons}>
           <CustomButton
-            key={i}
             paddings="9px"
-            onClick={() => setActive(el.service_id)}
-            text={el.name}
+            onClick={() => setShowForm(true)}
+            text={"Добавить услугу"}
           />
-        ))}
+          {services?.length ? (
+            services.map((el) => (
+              <CustomButton
+                key={el.service_id}
+                data-id={el.service_id}
+                paddings="9px"
+                variant={el.service_id === active ? "blue" : "white"}
+                onClick={() => setActive(el.service_id)}
+                text={el.name}
+              />
+            ))
+          ) : (
+            <p>Услуг еще нет</p>
+          )}
+        </div>
       </div>
 
       {showForm && <ServiceForm onClose={() => setShowForm(false)} />}

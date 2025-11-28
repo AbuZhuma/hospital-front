@@ -7,6 +7,7 @@ import staffReducer from "@/services/store/staffSlice/staffSlice";
 import serviceReducer from "@/services/store/serviceSlice/serviceSlice";
 import patientsReducer from "@/services/store/patientSlice/patientSlice";
 import newsReducer from "@/services/store/newSlice/newsSlice";
+import departmentReducer from "@/services/store/departmentSlice/departmentSlice";
 
 import { configureStore } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
@@ -21,7 +22,8 @@ export const store = configureStore({
     appointments: appointmentsReducer,
     staff: staffReducer,
     patients: patientsReducer,
-    news: newsReducer
+    news: newsReducer,
+    department: departmentReducer
   }
 });
 

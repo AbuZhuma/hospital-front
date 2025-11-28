@@ -27,7 +27,7 @@ const AdminLoginForm = () => {
 
       if (loginStaff.fulfilled.match(result)) {
         toast.success("Успешный вход!");
-        router.push("/admin");
+        router.push("/admin/order");
       } else {
         toast.error(result.payload || "Ошибка при входе");
       }

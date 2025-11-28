@@ -34,14 +34,16 @@ export const getOneStaff = createAsyncThunk<Staff, number, { rejectValue: string
   }
 );
 
-export const createStaff = createAsyncThunk<Staff, CreateStaffDto, { rejectValue: string }>(
+export const createStaff = createAsyncThunk<Staff, FormData, { rejectValue: string }>(
   "staff/create",
-  async (data, { rejectWithValue }) => {
+  async (formData, { rejectWithValue }) => {
     try {
-      const res = await StaffApi.create(data);
+      const res = await StaffApi.create(formData);
       return res.data;
     } catch (err: any) {
-      return rejectWithValue(err.response?.data?.message || "Ошибка при создании сотрудника");
+      return rejectWithValue(
+        err.response?.data?.message || "Ошибка при создании сотрудника"
+      );
     }
   }
 );

@@ -19,7 +19,8 @@
 
 .image {
       max-width: 100%;
-      height: auto;
+      max-height: 400px;
+      object-fit: cover;
       border-radius: 8px;
 }
 .head{
@@ -28,8 +29,8 @@
       gap: 10px;
 }
 .title{
-      font-size: 50px;
-      font-weight: 600;
+      font-size: 40px;
+      font-weight:500;
 }
 .date{
       font-size: 20px;

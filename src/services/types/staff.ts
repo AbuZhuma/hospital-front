@@ -1,6 +1,7 @@
 export interface Staff {
   staff_id: number;
   full_name: string;
+  image: string,
   login: string;
   role: string;
 }

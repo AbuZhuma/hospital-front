@@ -5,7 +5,7 @@ import { IOneService } from "./types";
 const OneService: FC<IOneService> = ({ title, icon, id, active, onClick }) => {
   return (
     <div className={styles.one} onClick={() => onClick(title)}>
-      <img src={icon} alt="" />
+      {/* <img src={icon} alt="" /> */}
       <p className={`${styles.title} ${id === active ? styles.active : styles.inActive}`}>
         {title}
       </p>

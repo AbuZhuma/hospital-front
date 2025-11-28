@@ -1,26 +1,27 @@
 "use client";
-import { useAppSelector } from "@/shared/hooks/useRedux";
-
-import styles from "./styles.module.scss";
 import CustomPage from "@/features/customPage/CustomPage";
-import OrderViewEdit from "@/widgets/admin/orders/orderViewEdit/OrderViewEdit";
-import ListWrapper from "@/shared/ui/staticUi/listWrapper/ListWrapper";
-import OrdersPageController from "@/widgets/admin/orders/controller/OrdersPageController";
+import styles from "./styles.module.scss";
+import OrderView from "@/widgets/client/order/orderView/OrderView";
+import { useParams } from "next/navigation";
+import { useEffect } from "react";
+import { useAppDispatch, useAppSelector } from "@/shared/hooks/useRedux";
+import { getAppointmentsById } from "@/services/store/appointmentSlice/utils";
 
 const Page = () => {
-  const { appointments, loading } = useAppSelector((state) => state.appointments);
+  const id = useParams();
+  const appointment = useAppSelector((state) => state.appointments.selected);
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    if (!id) return;
+    dispatch(getAppointmentsById({ appointmentId: Number(id.id) }));
+  }, [id]);
+
   return (
-    <CustomPage noLink title="Существующие записи">
-      <OrdersPageController />
-      <ListWrapper>
-        {loading ? (
-          <p className={styles.loading}>Загрузка...</p>
-        ) : appointments && appointments.length > 0 ? (
-          appointments.map((order, i) => <OrderViewEdit key={i} el={order} />)
-        ) : (
-          <p className={styles.empty}>Нет записей по выбранным фильтрам</p>
-        )}
-      </ListWrapper>
+    <CustomPage backTitle="Назад к заявкам" link="/admin/order" title="Запись перенесена">
+      <div className={styles.container}>
+        {appointment ? <OrderView appointment={appointment} /> : null}
+      </div>
     </CustomPage>
   );
 };

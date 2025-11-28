@@ -101,8 +101,10 @@ const CreateNewsForm = () => {
         placeHolder="Введите текст новости"
         textarea
       />
-
+<div>
       <CustomButton text={loading ? "Создание..." : "Создать новость"} onClick={handleSubmit} />
+
+</div>
     </div>
   );
 };

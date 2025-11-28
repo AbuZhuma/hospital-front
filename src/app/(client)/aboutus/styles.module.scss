@@ -1,0 +1,108 @@
+.container {
+  max-width: 80.25rem;
+  padding: 0 1.25rem;
+  margin: 0 auto;
+}
+.btnWrapper {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 50px;
+  padding-top: 60px;
+}
+
+.goBackLink {
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.3em;
+  color: var(--eerie-black);
+  gap: 10px;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s;
+
+  & circle,
+  & path {
+    transition: all 0.7s;
+  }
+
+  &:hover {
+    .goBackSvg {
+      fill: #1a5196;
+
+      & circle {
+        stroke: #1a5196;
+      }
+
+      & path {
+        fill: #fff;
+      }
+    }
+  }
+}
+.goBackSvg {
+  width: 28px;
+  height: 28px;
+}
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  background: #193c68;
+  color: #fdfffc;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+.titleText {
+  max-width: 80%;
+  text-align: center;
+  font-size: 32px;
+  line-height: normal;
+}
+.imageWrapper {
+  max-width: 1320px;
+  margin-bottom: 30px;
+}
+.image {
+  width: 100%;
+  object-fit: contain;
+}
+.historyItem {
+  padding-top: 60px;
+  padding: 0 50px;
+  font-size: 18px;
+  color: #1b1c1e;
+  line-height: 30px;
+}
+.historyTitle {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+.historyLineWrapper {
+  width: 100%;
+}
+.historyLine {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 100%;
+}
+
+@media (max-width: 768px) {
+  .titleText {
+    font-size: 22px;
+  }
+  .historyTitle {
+    font-size: 20px;
+  }
+  .historyItem {
+    padding-top: 30px;
+    padding: 0 25px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 419px) {
+  .titleText {
+    font-size: 18px;
+  }
+}

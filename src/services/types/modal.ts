@@ -14,4 +14,6 @@ export interface ModalPropsMap {
   rescheduleAppointment: IRescheduleAppointment;
   createStaff: Record<string, never>;
   editPatient: IEditPatient;
+  createDepartment: Record<string, never>;
+  createSubDepartament: Record<string, never>;
 }

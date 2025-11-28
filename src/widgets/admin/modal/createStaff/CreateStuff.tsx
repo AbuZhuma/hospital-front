@@ -9,23 +9,26 @@ import CustomButton from "@/shared/ui/dynamicUi/customButton/CustomButton";
 import { useAppDispatch } from "@/shared/hooks/useRedux";
 import { createStaff } from "@/services/store/staffSlice/utils";
 import toast from "react-hot-toast";
+import { useModal } from "@/shared/hooks/useModal";
 
 const CreateStuff = () => {
   const [formData, setFormData] = useState({
     full_name: "",
     login: "",
     role: "DOCTOR",
-    password: ""
+    password: "",
   });
+  const [image, setImage] = useState<File | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
+  const {close} = useModal()
 
   const dispatch = useAppDispatch();
 
   const onChange = (field: string, value: string) => {
     setFormData((prev) => ({
       ...prev,
-      [field]: value
+      [field]: value,
     }));
     setErrors((prev) => ({ ...prev, [field]: "" }));
   };
@@ -54,16 +57,27 @@ const CreateStuff = () => {
 
     try {
       setLoading(true);
-      await dispatch(createStaff(formData)).unwrap();
+
+      const fd = new FormData();
+      fd.append("full_name", formData.full_name);
+      fd.append("login", formData.login);
+      fd.append("password", formData.password);
+      fd.append("role", formData.role);
+      if (image) fd.append("image", image);
+
+      await dispatch(createStaff(fd)).unwrap();
+
       toast.success("Сотрудник успешно создан!");
       setFormData({
         full_name: "",
         login: "",
         role: "DOCTOR",
-        password: ""
+        password: "",
       });
+      setImage(null);
+      close()
     } catch (err: any) {
-      toast.error(err?.message || "Ошибка при создании сотрудника");
+      toast.error(err || "Ошибка при создании сотрудника");
     } finally {
       setLoading(false);
     }
@@ -72,7 +86,7 @@ const CreateStuff = () => {
   return (
     <div className={styles.container}>
       <p className={styles.title}>Создание сотрудника</p>
-      <p>{errors ? errors[0] : null}</p>
+
       <CustomInput
         label="ФИО"
         placeHolder="Введите ФИО"
@@ -100,6 +114,24 @@ const CreateStuff = () => {
         options={StaffRolesArray}
         onSelect={(v) => onChange("role", v)}
       />
+
+      {/* 🔽 Новое поле для картинки */}
+      <div className={styles.fileInput}>
+        <label htmlFor="staffImage">Фото сотрудника</label>
+        <input
+          id="staffImage"
+          type="file"
+          accept="image/*"
+          onChange={(e) => {
+            if (e.target.files && e.target.files[0]) {
+              setImage(e.target.files[0]);
+            }
+          }}
+        />
+        {image && (
+          <p className={styles.fileName}>Выбрано: {image.name}</p>
+        )}
+      </div>
 
       <CustomButton
         onClick={onCreate}

@@ -13,18 +13,21 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 
 export const getAppointmentsByService = createAsyncThunk<
   Appointment[],
-  { serviceId: number; isExtra?: boolean; date?: string },
+  { serviceId: number; isExtra?: boolean; fromDate?: string; toDate?: string },
   { rejectValue: string }
->("appointment/getByService", async (params, { rejectWithValue }) => {
-  try {
-    const res = await BookingApi.getByService(params);
-    console.log(res, params);
-
-    return res.data;
-  } catch (err: any) {
-    return rejectWithValue(err.response?.data?.message || "Ошибка загрузки записей");
+>(
+  "appointment/getByService",
+  async (params, { rejectWithValue }) => {
+    try {
+      const res = await BookingApi.getByService(params);
+      return res.data;
+    } catch (err: any) {
+      return rejectWithValue(
+        err.response?.data?.message || "Ошибка загрузки записей"
+      );
+    }
   }
-});
+);
 
 export const getAppointmentsById = createAsyncThunk<
   Appointment,
@@ -135,8 +138,25 @@ export const getAvailability = createAsyncThunk<
 >("appointment/getAvailability", async (params, { rejectWithValue }) => {
   try {
     const res = await BookingApi.getAvailability(params);
+    console.log(res);
+    
     return res.data;
   } catch (err: any) {
     return rejectWithValue(err.response?.data?.message || "Ошибка получения доступных слотов");
+  }
+});
+
+export const searchAllAppointments = createAsyncThunk<
+  Appointment[],
+  { query: string },
+  { rejectValue: string }
+>("appointment/searchAllAppointments", async (params, { rejectWithValue }) => {
+  try {
+    const res = await BookingApi.searchAll(params);
+    console.log(res);
+    
+    return res.data;
+  } catch (err: any) {
+    return rejectWithValue(err.response?.data?.message || "Ошибка поиска записей");
   }
 });

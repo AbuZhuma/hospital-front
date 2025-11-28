@@ -20,14 +20,11 @@
       background: none;
       border: none;
     }
-  }
-}
 
-.active {
-  background-color: #0070f3;
-  color: white;
-  border-radius: 4px;
-  background: #000;
+    .active {
+      border-bottom: 2px solid var(--black-font-color);
+    }
+  }
 }
 
 .mobileMenu {

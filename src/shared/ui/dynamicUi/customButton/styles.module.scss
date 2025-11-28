@@ -4,32 +4,62 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      font-weight: 400;
+      font-weight: 500;
       font-size: 18px;
       line-height: 100%;
       outline: none;
       border: none;
+      cursor: pointer;
+      padding: 12px 24px;
+      transition: all 0.3s ease;
+
       img {
+            border-radius: 50%;
             height: 28px;
             width: 28px;
+            transition: transform 0.3s ease;
+      }
+
+      &:hover {
+            border-radius: 20px;
+
+            img {
+                  transform: scale(1.1);
+            }
+      }
+
+      &:active {
+            transform: translateY(0);
       }
 }
 
 .blue {
       background: var(--hard-blue);
-      color: white;
+      color: #fff;
 }
-.white{
-      background: white;
+
+.white {
+      background: #fff;
       color: var(--hard-blue);
       border: 1px solid var(--hard-blue);
+
+      &:hover {
+            border: 1px solid white;
+            background: var(--hard-blue);
+            color: #fff;
+            img{
+                  background: white;
+            }
+      }
 }
-.green{
+
+.green {
       background: rgba(57, 181, 74, 1);
-      color: white;
+      color: #fff;
 }
-.red_solid{
-      border: 1px solid rgba(239, 102, 102, 1);
+
+.red_solid {
+      background: #fff;
       color: rgba(239, 102, 102, 1);
-      background: white;
+      border: 1px solid rgba(239, 102, 102, 1);
 }

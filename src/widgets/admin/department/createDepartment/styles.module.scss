@@ -1,0 +1,31 @@
+.wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 20px;
+}
+
+.form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 400px;
+      background: #f8fdf8;
+}
+
+.title {
+      margin-bottom: 20px;
+      font-size: 22px;
+      font-weight: 600;
+}
+
+.error {
+      color: red;
+      font-size: 14px;
+      text-align: center;
+}
+
+.button {
+      align-self: center;
+      width: 100%;
+}

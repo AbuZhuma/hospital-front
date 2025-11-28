@@ -1,0 +1,33 @@
+.one {
+  margin-bottom: 20px;
+}
+
+.text1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.text2 {
+  font-size: 22px;
+  line-height: 1.6;
+  color: #444;
+}
+
+.img1 {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 12px;
+  object-fit: cover;
+  margin: 16px 0;
+}
+
+.img2 {
+  width: 50%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  margin: 12px auto;
+  display: block;
+}

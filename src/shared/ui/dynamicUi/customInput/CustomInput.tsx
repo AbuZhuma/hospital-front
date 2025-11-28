@@ -11,7 +11,8 @@ const CustomInput: FC<ICustomInput> = ({
   setValue,
   label = "",
   type = "text",
-  textarea = false
+  textarea = false, 
+  className = ""
 }) => {
   return (
     <div className={styles.inputWrapper}>

@@ -11,11 +11,13 @@ import { rescheduleAppointment } from "@/services/store/appointmentSlice/utils";
 import { formatDate, getDateFrom } from "@/shared/helpers/utils";
 import { useModal } from "@/shared/hooks/useModal";
 import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
 
 const RescheduleAppointment: FC<IRescheduleAppointment> = ({ appointment }) => {
   const [chosen, setChosen] = useState<ChosenDateState>({ date: null, time: null });
   const { close } = useModal();
   const dispatch = useAppDispatch();
+  const router = useRouter()
 
   useEffect(() => {
     dispatch(
@@ -33,6 +35,7 @@ const RescheduleAppointment: FC<IRescheduleAppointment> = ({ appointment }) => {
     );
     close();
     toast.success("Запись перенесена!");
+    router.push('/admin/order/'+appointment.appointment_id)
   };
   return (
     <div className={styles.container}>

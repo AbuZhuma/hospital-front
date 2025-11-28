@@ -8,4 +8,5 @@ export interface ICustomInput {
   width?: string;
   height?: string;
   textarea?: boolean;
+  className?: string
 }

@@ -6,6 +6,7 @@ const OneService: FC<IOneService> = ({ title, onClick }) => {
   return (
     <div className={styles.one} onClick={onClick}>
       <p>{title}</p>
+      <div className={styles.glow}></div>
     </div>
   );
 };

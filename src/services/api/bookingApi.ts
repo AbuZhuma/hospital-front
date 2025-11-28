@@ -32,5 +32,7 @@ export const BookingApi = {
     axiosInstance.get<Appointment>(`/booking/one/${params.appointmentId}`),
 
   search: (params: { appointmentId: number }) =>
-    axiosInstance.get<Appointment>(`/booking/one/${params.appointmentId}`)
+    axiosInstance.get<Appointment>(`/booking/one/${params.appointmentId}`),
+  searchAll: (params: { query: string }) =>
+    axiosInstance.get<Appointment[]>("/booking/search", { params }),
 };

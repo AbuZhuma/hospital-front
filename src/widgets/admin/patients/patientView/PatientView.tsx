@@ -4,11 +4,16 @@ import styles from "./styles.module.scss";
 import { IPatientView } from "./types";
 import { formatDate } from "@/shared/helpers/utils";
 import { useModal } from "@/shared/hooks/useModal";
+import { useRouter } from "next/navigation";
 
 const PatientView: FC<IPatientView> = ({ patient }) => {
   const { open } = useModal();
+  const router = useRouter()
+  const onClick = () => {
+    router.push(`/admin/patients/${patient.patient_id}`)
+  }
   return (
-    <div className={styles.staff}>
+    <div className={styles.staff} onClick={onClick}>
       <div className={styles.info}>
         <p className={styles._in}>
           <span>ФИО:</span>

@@ -8,7 +8,7 @@ import { useAppDispatch } from "@/shared/hooks/useRedux";
 import { logout } from "@/services/store/userSlice/userSlice";
 import { useRouter } from "next/navigation";
 
-const UserInfo: FC<IUserInfo> = ({ user }) => {
+const UserInfo: FC<IUserInfo> = ({ user, noLogout = false }) => {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const onLogout = () => {
@@ -24,7 +24,7 @@ const UserInfo: FC<IUserInfo> = ({ user }) => {
       <p className={styles.profileCard__text__mb}>
         <strong>Телефон:</strong> {user.phone}
       </p>
-      <CustomButton onClick={onLogout} text="Выйти с аккаута" paddings="10px" />
+      {!noLogout ? <CustomButton onClick={onLogout} text="Выйти с аккаута" paddings="10px" />: null}
     </div>
   );
 };

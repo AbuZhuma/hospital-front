@@ -5,7 +5,10 @@ import { Staff } from "./staff";
 export interface AvailabilityParams {
   serviceId: number;
   subserviceIds: string;
+  from?: string;
+  to?: string;
 }
+
 
 export interface Slot {
   from: Date;

@@ -3,7 +3,7 @@ import CustomInput from "@/shared/ui/dynamicUi/customInput/CustomInput";
 import React, { useEffect, useState } from "react";
 import styles from "./styles.module.scss";
 import { useAppDispatch, useAppSelector } from "@/shared/hooks/useRedux";
-import { searchAppointments } from "@/services/store/appointmentSlice/utils";
+import { searchAllAppointments, searchAppointments } from "@/services/store/appointmentSlice/utils";
 import Link from "next/link";
 import { setResults } from "@/services/store/appointmentSlice/appointmentSlice";
 
@@ -13,7 +13,7 @@ const SearchWithCode = () => {
   const dispatch = useAppDispatch();
 
   const onSearch = () => {
-    dispatch(searchAppointments({ appointmentId: Number(search) }));
+    dispatch(searchAllAppointments({ query: search }));
   };
 
   useEffect(() => {
@@ -25,7 +25,7 @@ const SearchWithCode = () => {
       <CustomInput
         paddings="10px 10px"
         width="200px"
-        placeHolder="Код записи"
+        placeHolder="Поиск"
         type="string"
         value={search}
         setValue={(val) => setSearch(val)}

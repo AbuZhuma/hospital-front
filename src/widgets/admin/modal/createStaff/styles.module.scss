@@ -10,3 +10,26 @@
       font-size: 30px;
       margin-bottom: 20px;
 }
+.fileInput {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+
+  label {
+    font-weight: 500;
+  }
+
+  input[type="file"] {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fafafa;
+    cursor: pointer;
+  }
+
+  .fileName {
+    font-size: 14px;
+    color: #666;
+  }
+}

@@ -11,19 +11,45 @@ import { selectIsSigned } from "@/services/store/userSlice/userSlice";
 
 const Login = () => {
   const dispatch = useAppDispatch();
-  const { loading, error, user } = useAppSelector((state) => state.user);
+  const { loading, user } = useAppSelector((state) => state.user);
   const isSigned = useAppSelector(selectIsSigned);
   const { close } = useModal();
 
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
 
+  // 👉 автоформатирование под Кыргызстан
+  const handlePhoneChange = (value: string) => {
+    let digits = value.replace(/\D/g, "");
+
+    // Убираем ведущий ноль
+    if (digits.startsWith("0")) digits = digits.slice(1);
+
+    // Добавляем +996, если его нет
+    if (!digits.startsWith("996")) {
+      digits = "996" + digits;
+    }
+
+    // Максимум 12 цифр (996 + 9)
+    digits = digits.slice(0, 12);
+
+    // Форматируем красиво
+    let formatted = "+996";
+    if (digits.length > 3) formatted += ` (${digits.slice(3, 6)}`;
+    if (digits.length >= 6) formatted += `) ${digits.slice(6, 9)}`;
+    if (digits.length >= 9) formatted += ` ${digits.slice(9, 12)}`;
+
+    setPhone(formatted);
+  };
+
   const handleLogin = () => {
     if (!phone || !password) {
       toast.error("Заполните все поля");
       return;
     }
-    dispatch(loginUser({ phone, password }));
+
+    const cleanPhone = phone.replace(/\D/g, ""); // Отправляем только цифры
+    dispatch(loginUser({ phone: cleanPhone, password }));
   };
 
   useEffect(() => {
@@ -33,7 +59,7 @@ const Login = () => {
       setPassword("");
       close();
     }
-  }, [user, loading]);
+  }, [isSigned, loading]);
 
   return (
     <div className={styles.login}>
@@ -43,16 +69,16 @@ const Login = () => {
           <CustomInput
             label="Номер телефона"
             type="text"
-            placeHolder="Введите номер телефона"
+            placeHolder="+996 (___) ___ ___"
             value={phone}
-            setValue={(val) => setPhone(val)}
+            setValue={handlePhoneChange} 
           />
           <CustomInput
             label="Пароль"
             type="password"
             placeHolder="Напишите свой пароль"
             value={password}
-            setValue={(val) => setPassword(val)}
+            setValue={setPassword}
           />
         </div>
         <CustomButton

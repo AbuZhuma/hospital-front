@@ -11,6 +11,7 @@ import { getAllNews } from "@/services/store/newSlice/utils";
 import { useIsAdminRoute } from "@/shared/hooks/useIsAdminRoute";
 import { selectIsStaffSigned } from "@/services/store/staffSlice/staffSlice";
 import { logout } from "@/services/store/userSlice/userSlice";
+import { getAllDepartments } from "@/services/store/departmentSlice/utils";
 
 const setupStaffAxios = () => {
   if (typeof window !== "undefined") {
@@ -56,8 +57,9 @@ const StaffAuthCheck = () => {
       dispatch(getAllStaff());
       dispatch(getAllPatients());
       dispatch(getAllNews());
+      dispatch(getAllDepartments())
     }
-  }, [isSigned, initialized, dispatch]);
+  }, [isSigned, initialized, dispatch, accessToken]);
 
   useEffect(() => {
     if (error === "no access") {
